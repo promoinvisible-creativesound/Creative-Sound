@@ -121,6 +121,10 @@
       "destination": "/api/tickets?action=beats-code"
     },
     {
+      "source": "/api/review/grant-license",
+      "destination": "/api/tickets?action=review-grant-license"
+    },
+    {
       "source": "/api/review/discounts",
       "destination": "/api/tickets?action=review-discounts"
     },

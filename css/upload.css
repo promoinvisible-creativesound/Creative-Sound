@@ -1264,3 +1264,10 @@
 @media (hover:hover) and (pointer:fine){ .rv-quick button:hover{ border-style:solid; color:#fff; } }
 .rv-card.is-focus{ box-shadow:0 0 0 2px rgba(232,134,44,0.55); }
 .rv-card[hidden]{ display:none; }
+
+.rv-disc-check{ flex-direction:row !important; align-items:center; gap:10px !important; min-width:0 !important; flex:1 1 100% !important; font-size:14px !important; color:#d8d5ca !important; }
+.rv-disc-check input{ width:20px; height:20px; accent-color:var(--accent); }
+.rv-lic-new{ margin-top:16px; padding:14px; border-radius:16px; border:1px solid rgba(76,201,122,0.4); background:rgba(76,201,122,0.08); display:flex; flex-direction:column; gap:6px; }
+.rv-lic-new b{ color:#fff; font-size:15px; }
+.rv-lic-new code{ display:block; padding:10px 12px; border-radius:12px; background:#0d0d0c; color:#ffd9a8; font-size:13px; overflow-wrap:anywhere; user-select:all; }
+.rv-lic-new small{ color:#cfcfd4; font-size:13px; }

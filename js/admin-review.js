@@ -248,6 +248,43 @@
     }
   });
 
+  // Licenses tab: gift a Creative Dist license to an email address.
+  const giftsHtml = (d, last) => `
+    <article class="up-card rv-disc" data-lic>
+      <h2>Gift a Creative Dist license</h2>
+      <p class="rv-disc-info">Makes a real, signed license key for the email you type and saves it in the database. The person sees it in their account when they sign up or sign in with that email.</p>
+      <div class="rv-disc-row">
+        <label class="rv-disc-wide"><span>Email</span><input type="email" data-lic="email" placeholder="name@example.com" autocomplete="off" spellcheck="false"></label>
+        <label class="rv-disc-wide"><span>Message in the email (optional)</span><input type="text" data-lic="note" maxlength="300" placeholder="Welcome to Creative Dist"></label>
+        <label class="rv-disc-check"><input type="checkbox" data-lic="send" checked><span>Email the key and the installers</span></label>
+        <button type="button" class="btn btn-primary" data-lic-go>Create license</button>
+      </div>
+      <p class="up-error" data-lic-err role="alert" hidden></p>
+      ${last ? `<div class="rv-lic-new"><b>License created for ${esc(last.email)}</b><code>${esc(last.key)}</code><small>${last.emailed ? 'Email sent.' : 'No email sent: copy the key and send it yourself.'}</small></div>` : ''}
+      <div class="rv-codes">${d.gifts.map((g) => `<div class="rv-code"><div><b>${esc(g.email)}</b><span>${esc(g.license_key)} · ${when(g.created_at)}</span></div></div>`).join('') || '<p class="pa-none">No gifted licenses yet.</p>'}</div>
+    </article>`;
+  async function loadLicenses(last) {
+    const res = await fetch('/api/review/grant-license');
+    if (res.status === 401) { window.location.href = 'login.html'; return; }
+    if (res.status === 403) { $('#rv-body').hidden = true; $('#rv-gate').hidden = false; return; }
+    const d = await res.json().catch(() => null);
+    if (!res.ok || !d) throw new Error((d && d.error) || 'Could not load the licenses.');
+    list.innerHTML = giftsHtml(d, last);
+  }
+  list.addEventListener('click', async (e) => {
+    const t = e.target.closest('[data-lic-go]');
+    if (!t) return;
+    const val = (k) => list.querySelector(`[data-lic="${k}"]`);
+    const err = list.querySelector('[data-lic-err]');
+    err.hidden = true; t.disabled = true;
+    try {
+      const res = await fetch('/api/review/grant-license', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: val('email').value, note: val('note').value, send: val('send').checked }) });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(d.error || 'Could not create the license.');
+      list.innerHTML = giftsHtml(d, d);
+    } catch (ex) { err.textContent = ex.message; err.hidden = false; t.disabled = false; }
+  });
+
   async function load() {
     // The list is rebuilt, so stop whatever preview was playing.
     audio.pause();
@@ -255,6 +292,10 @@
     if (status !== 'pending') { const old = $('#rv-bar'); if (old) old.remove(); }
     list.setAttribute('aria-busy', 'true');
     $('#rv-error').hidden = true;
+    if (status === 'licenses') {
+      try { await loadLicenses(); } catch (err) { list.innerHTML = ''; $('#rv-error').textContent = err.message; $('#rv-error').hidden = false; } finally { list.removeAttribute('aria-busy'); }
+      return;
+    }
     if (status === 'discounts') {
       try { await loadDiscounts(); } catch (err) { list.innerHTML = ''; $('#rv-error').textContent = err.message; $('#rv-error').hidden = false; } finally { list.removeAttribute('aria-busy'); }
       return;

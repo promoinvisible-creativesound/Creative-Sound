@@ -261,8 +261,37 @@
       </div>
       <p class="up-error" data-lic-err role="alert" hidden></p>
       ${last ? `<div class="rv-lic-new"><b>License created for ${esc(last.email)}</b><code>${esc(last.key)}</code><small>${last.emailed ? 'Email sent.' : 'No email sent: copy the key and send it yourself.'}</small></div>` : ''}
+      </article>
+    <article class="up-card rv-disc" data-announce>
+      <h2>Tell existing owners it's free</h2>
+      <p class="rv-disc-info">Sends one email to everyone who has a Creative Dist license (<b data-ann-count>…</b> people): the plugin is now free, their license keeps working, here is the latest version. Send yourself a test first.</p>
+      <div class="rv-disc-row">
+        <button type="button" class="btn btn-ghost" data-ann="test">Send me a test</button>
+        <button type="button" class="btn btn-primary" data-ann="all">Send to everyone</button>
+      </div>
+      <p class="rv-lic-res" data-ann-res role="status"></p>
+    </article>
+    <article class="up-card rv-disc">
+      <h2>Gifted licenses</h2>
       <div class="rv-codes">${d.gifts.map((g) => `<div class="rv-code"><div><b>${esc(g.email)}</b><span>${esc(g.license_key)} · ${when(g.created_at)}</span></div></div>`).join('') || '<p class="pa-none">No gifted licenses yet.</p>'}</div>
     </article>`;
+  // "Tell existing owners": count, test send, send to everyone.
+  const annCount = () => fetch('/api/review/announce-free').then((r) => (r.ok ? r.json() : null)).then((d) => { const el = list.querySelector('[data-ann-count]'); if (el && d) { el.textContent = String(d.count); el.dataset.n = String(d.count); } }).catch(() => {});
+  list.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-ann]');
+    if (!b) return;
+    const all = b.dataset.ann === 'all';
+    const n = Number((list.querySelector('[data-ann-count]') || {}).dataset && list.querySelector('[data-ann-count]').dataset.n) || 0;
+    if (all && !window.confirm(`Send the email to ${n} people? This cannot be undone.`)) return;
+    const res = list.querySelector('[data-ann-res]');
+    b.disabled = true; res.textContent = 'Sending…';
+    try {
+      const r = await fetch('/api/review/announce-free', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ test: !all }) });
+      const d = await r.json().catch(() => ({}));
+      res.textContent = r.ok ? (all ? `Sent to ${d.sent} people.` : 'Test sent to you. Check your inbox.') : (d.error || 'Could not send.');
+    } catch (err) { res.textContent = 'Could not send.'; }
+    b.disabled = false;
+  });
   async function loadLicenses(last) {
     const res = await fetch('/api/review/grant-license');
     if (res.status === 401) { window.location.href = 'login.html'; return; }
@@ -270,6 +299,7 @@
     const d = await res.json().catch(() => null);
     if (!res.ok || !d) throw new Error((d && d.error) || 'Could not load the licenses.');
     list.innerHTML = giftsHtml(d, last);
+    annCount();
   }
   list.addEventListener('click', async (e) => {
     const t = e.target.closest('[data-lic-go]');
@@ -282,6 +312,7 @@
       const d = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(d.error || 'Could not create the license.');
       list.innerHTML = giftsHtml(d, d);
+      annCount();
     } catch (ex) { err.textContent = ex.message; err.hidden = false; t.disabled = false; }
   });
 

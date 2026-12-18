@@ -490,7 +490,7 @@
     { name: 'Flux', desc: 'New in 2.0: morphs between two of nine algorithms', url: 'creative-dist-2#flux', group: 'Plugin', icon: 'plugin' },
     { name: 'Equalizer', desc: '5-band EQ, Pre/Post, Linear Phase', url: 'creative-dist-2#eq', group: 'Plugin', icon: 'plugin' },
     { name: 'Output', desc: 'Auto Gain, Input Gain, Level, Soft Clip', url: 'creative-dist-2#output', group: 'Plugin', icon: 'plugin' },
-    { name: 'Pricing', desc: 'Buy Creative Dist 2.0 or get the free demo', url: 'creative-dist-2#pricing', group: 'Plugin', icon: 'plugin' },
+    { name: 'Free download', desc: 'Download Creative Dist 2.0 for free', url: 'creative-dist-2#pricing', group: 'Plugin', icon: 'plugin' },
     { name: 'Tutorial', desc: 'Learn Creative Dist step by step', url: 'tutorial.html', group: 'Plugin', icon: 'play' },
     { name: 'Home', desc: 'Plugins, sound packs and tracks', url: '/', group: 'Pages', icon: 'home' },
     { name: 'Track Store', desc: 'License tracks: MP3, WAV, stems, project files', url: 'beats.html', group: 'Pages', icon: 'music' },

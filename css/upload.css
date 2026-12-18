@@ -1271,3 +1271,6 @@
 .rv-lic-new b{ color:#fff; font-size:15px; }
 .rv-lic-new code{ display:block; padding:10px 12px; border-radius:12px; background:#0d0d0c; color:#ffd9a8; font-size:13px; overflow-wrap:anywhere; user-select:all; }
 .rv-lic-new small{ color:#cfcfd4; font-size:13px; }
+
+.rv-lic-res{ margin:10px 2px 0; font-size:14px; color:#f3d9bd; }
+.rv-lic-res:empty{ display:none; }

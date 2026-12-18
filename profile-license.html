@@ -27,7 +27,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=5">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png?v=5">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=5">
-<link rel="stylesheet" href="css/style.css?v=149">
+<link rel="stylesheet" href="css/style.css?v=150">
 <link rel="stylesheet" href="css/header-menu.css?v=28">
 <link rel="stylesheet" href="css/profile.css?v=21">
 </head>
@@ -99,6 +99,12 @@
   <a href="beats.html" class="pe-back">‹ Track Store</a>
   <h1 class="st-title">Licenses &amp; downloads</h1>
   <p class="lp-sub">Everything you own, ready to download again any time.</p>
+  <div class="free-key" data-free-key hidden>
+    <span class="free-key-label">Creative Dist is free: your license key</span>
+    <code class="free-key-code" data-free-key-code></code>
+    <button type="button" class="btn btn-ghost free-key-copy" data-free-key-copy>Copy key</button>
+    <p class="free-key-help">Paste it in the plugin's activation screen. It works on every computer you own. Download the plugin from the <a href="creative-dist-2#pricing">Creative Dist page</a>.</p>
+  </div>
 
   <div class="lp-seg" id="lp-seg" role="group" aria-label="Show">
     <button type="button" class="is-on" data-show="all" aria-pressed="true">All</button>
@@ -184,8 +190,9 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=52"></script>
+<script src="js/main.js?v=53"></script>
 <script src="js/header-menu.js?v=23"></script>
+<script src="js/free-key.js?v=1"></script>
 <script src="js/auth.js?v=47"></script>
 <script src="js/purchases.js?v=3"></script>
 <script defer src="/_vercel/insights/script.js"></script>

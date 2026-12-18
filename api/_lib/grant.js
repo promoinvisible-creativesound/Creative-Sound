@@ -64,4 +64,49 @@ async function handleGrant(req, res) {
   }
 }
 
-module.exports = { handleGrant };
+// Tell everyone who already has a license that Creative Dist is now free and where the update is.
+//   GET  /api/review/announce-free             -> { count }   (people who would get it)
+//   POST /api/review/announce-free { test }    -> test: only to the signed-in admin; otherwise to everyone
+async function owners() {
+  const rows = await sql`SELECT DISTINCT lower(email) AS email FROM licenses WHERE email IS NOT NULL`;
+  return rows.map((r) => r.email).filter((e) => EMAIL_RE.test(e));
+}
+async function handleAnnounce(req, res) {
+  res.setHeader('Cache-Control', 'private, no-store');
+  const session = getSession(req);
+  if (!session) { res.status(401).json({ error: 'Please sign in.' }); return; }
+  if (!isAdmin(session)) { res.status(403).json({ error: 'Not allowed.' }); return; }
+  try {
+    const list = await owners();
+    if (req.method === 'GET') { res.status(200).json({ count: list.length }); return; }
+    if (req.method !== 'POST') { res.status(405).json({ error: 'Method not allowed' }); return; }
+    if (!process.env.RESEND_API_KEY) { res.status(500).json({ error: 'Email is not set up (RESEND_API_KEY).' }); return; }
+    const test = (req.body || {}).test !== false;
+    const to = test ? [String(session.email || '').toLowerCase()].filter((e) => EMAIL_RE.test(e)) : list;
+    if (!to.length) { res.status(400).json({ error: 'Nobody to send to.' }); return; }
+    const site = (process.env.SITE_URL || 'https://creativesound.io').replace(/\/$/, '');
+    const html = tpl.renderEmail({
+      siteUrl: site, preheader: 'Creative Dist 2.0 is now free for everyone, and your license keeps working.', kicker: 'Creative Dist 2.0', title: 'Creative Dist is now free',
+      content: [
+        tpl.paragraph('Thank you for supporting Creative Dist. From today the plugin is free for everyone, with every module and no time limit.'),
+        tpl.paragraph('Nothing changes for you: your license keeps working, and every update from now on is free. You will get the updates inside the plugin and by email.'),
+        `<div style="margin-top:22px;">${tpl.button(`${site}/creative-dist-2#pricing`, 'Get the latest version')}</div>`,
+        tpl.paragraph('If you ever have a problem, write to hello@creativesound.io and we will help.'),
+      ].join(''),
+    });
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    let sent = 0;
+    for (let i = 0; i < to.length; i += 100) {
+      const batch = to.slice(i, i + 100).map((addr) => ({ from: process.env.FROM_EMAIL, to: addr, replyTo: 'hello@creativesound.io', subject: test ? '[Test] Creative Dist is now free' : 'Creative Dist is now free', html }));
+      const { error } = await resend.batch.send(batch);
+      if (error) { console.error('announce email error:', error); res.status(502).json({ error: `Sent ${sent}, then the email service refused the rest.`, sent }); return; }
+      sent += batch.length;
+    }
+    res.status(200).json({ ok: true, sent, test });
+  } catch (err) {
+    console.error('announce error:', err);
+    res.status(500).json({ error: 'Could not send. Please try again.' });
+  }
+}
+
+module.exports = { handleGrant, handleAnnounce };

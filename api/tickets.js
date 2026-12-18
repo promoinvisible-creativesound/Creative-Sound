@@ -85,6 +85,7 @@ module.exports = async (req, res) => {
     'review-discounts': require('./_lib/discounts').handleAdmin,
     // Gift a Creative Dist license (_lib/grant.js)
     'review-grant-license': require('./_lib/grant').handleGrant,
+    'review-announce-free': require('./_lib/grant').handleAnnounce,
   };
   if (req.query && catalogueRoutes[req.query.action]) {
     await catalogueRoutes[req.query.action](req, res);

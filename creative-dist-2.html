@@ -26,11 +26,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=5">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png?v=5">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=5">
-<link rel="stylesheet" href="css/style.css?v=149">
+<link rel="stylesheet" href="css/style.css?v=150">
 <link rel="stylesheet" href="css/header-menu.css?v=28">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Creative Sound","url":"https://creativesound.io/","logo":"https://creativesound.io/assets/img/apple-touch-icon.png","description":"Creative Sound builds creative audio plugins. Starting with Creative Dist 2.0, a modular distortion engine.","sameAs":["https://www.instagram.com/creativesound.io/"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Creative Sound","url":"https://creativesound.io/"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Creative Dist 2.0","description":"Modular distortion plugin with 4 reorderable slots (Saturation, Noise, Bode Shifter, Flux), a 5-band EQ and Auto Gain. VST3 and AU for macOS, VST3 for Windows 11+.","image":"https://creativesound.io/assets/img/gui-flux.png","url":"https://creativesound.io/creative-dist-2","category":"Audio plugin","brand":{"@type":"Brand","name":"Creative Sound"},"offers":{"@type":"Offer","url":"https://creativesound.io/creative-dist-2#pricing","price":"25.00","priceCurrency":"EUR","availability":"https://schema.org/InStock","seller":{"@type":"Organization","name":"Creative Sound"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Creative Dist 2.0","description":"Modular distortion plugin with 4 reorderable slots (Saturation, Noise, Bode Shifter, Flux), a 5-band EQ and Auto Gain. VST3 and AU for macOS, VST3 for Windows 11+.","image":"https://creativesound.io/assets/img/gui-flux.png","url":"https://creativesound.io/creative-dist-2","category":"Audio plugin","brand":{"@type":"Brand","name":"Creative Sound"},"offers":{"@type":"Offer","url":"https://creativesound.io/creative-dist-2#pricing","price":"0.00","priceCurrency":"EUR","availability":"https://schema.org/InStock","seller":{"@type":"Organization","name":"Creative Sound"}}}</script>
 </head>
 <body>
 <div id="boot-overlay" aria-hidden="true">
@@ -150,8 +150,8 @@
         </h1>
         <p class="hero-sub reveal-up">Four reorderable slots: Saturation, Noise, Bode Shifter and the new Flux. Reorder, reshape and break the signal on your own terms.</p>
         <div class="hero-cta reveal-up">
-          <a href="#pricing" class="btn btn-ghost" data-select-plan="demo">Free demo</a>
-          <a href="https://buy.stripe.com/00w6oz89h8cW6pO6mt6EU01" class="btn btn-primary">Buy Now €25</a>
+          <a href="tutorial-creative-dist.html" class="btn btn-ghost">How it works</a>
+          <a href="#pricing" class="btn btn-primary">Download free</a>
         </div>
         <p class="hero-formats hero-launch-formats reveal-up">VST3 · AU <span class="dot">·</span> macOS &amp; Windows 11+</p>
       </div>
@@ -357,60 +357,24 @@
   <section id="pricing" class="section">
     <div class="section-head">
       <p class="kicker reveal-up">GET IT</p>
-      <h2 class="reveal-up">Simple, one-time pricing.</h2>
+      <h2 class="reveal-up">Free. Download it and play.</h2>
     </div>
 
     <div class="pricing-with-visual">
       <div class="pricing-card glass-panel reveal-up">
       <div class="plan-head">
         <span class="plan-title">Creative Dist 2.0<span class="plan-title-dot">.</span></span>
+        <span class="plan-option-price plan-option-free">Free</span>
       </div>
 
-      <div class="plan-options" role="radiogroup" aria-label="Choose your plan">
-        <label class="plan-option plan-option-selected" data-plan="full">
-          <input type="radio" name="cd-plan" value="full" checked>
-          <span class="plan-option-radio" aria-hidden="true"></span>
-          <span class="plan-option-body">
-            <span class="plan-option-name">Full License</span>
-            <span class="plan-option-desc">One-time payment, yours forever</span>
-          </span>
-          <span class="plan-option-price">
-            <span class="plan-option-original">€50</span>
-            €25
-            <span class="plan-option-discount">-50%</span>
-          </span>
-        </label>
-
-        <label class="plan-option" data-plan="demo">
-          <input type="radio" name="cd-plan" value="demo">
-          <span class="plan-option-radio" aria-hidden="true"></span>
-          <span class="plan-option-body">
-            <span class="plan-option-name">Demo</span>
-            <span class="plan-option-desc">Every module, 30-minute sessions</span>
-          </span>
-          <span class="plan-option-price plan-option-free">Free</span>
-        </label>
-      </div>
-
-      <div class="plan-cta-stack">
-        <ul class="pricing-features pricing-features-check plan-cta" data-plan-cta="full">
-          <li>4 reorderable slots: Saturation, Noise, Bode Shifter, Flux</li>
-          <li>5-band EQ, switchable Pre/Post, with Linear Phase mode</li>
-          <li>Auto Gain output stage</li>
-          <li>Full preset management + randomization</li>
-          <li>Free updates</li>
-          <li>No session time limit</li>
-          <li>License for up to 3 devices</li>
-        </ul>
-        <ul class="pricing-features pricing-features-check plan-cta" data-plan-cta="demo" hidden>
-          <li>4 reorderable slots: Saturation, Noise, Bode Shifter, Flux</li>
-          <li>5-band EQ, switchable Pre/Post, with Linear Phase mode</li>
-          <li>Auto Gain output stage</li>
-          <li>Full preset management + randomization</li>
-          <li class="feature-limit">30-minute sessions, reopen to keep going</li>
-          <li class="feature-limit">Same installer: enter a license key anytime to unlock, no reinstall</li>
-        </ul>
-      </div>
+      <ul class="pricing-features pricing-features-check">
+        <li>4 reorderable slots: Saturation, Noise, Bode Shifter, Flux</li>
+        <li>5-band EQ, switchable Pre/Post, with Linear Phase mode</li>
+        <li>Auto Gain output stage</li>
+        <li>Full preset management + randomization</li>
+        <li>No time limit, no account needed</li>
+        <li>Free updates, for good</li>
+      </ul>
 
       <div class="plan-compat-badges">
         <span class="plan-compat-badge">VST3</span>
@@ -419,17 +383,23 @@
         <span class="plan-compat-badge"><svg class="plan-compat-icon" viewBox="0 0 448 512" aria-hidden="true"><path d="M0 93.7l183.6-25.3v177.4H0V93.7zm0 324.6l183.6 25.3V268.4H0v149.9zm203.8 28L448 480V268.4H203.8v177.9zm0-380.6v180.1H448V32L203.8 65.7z"/></svg>Windows 11+</span>
       </div>
 
+      <div class="free-key" data-free-key hidden>
+        <span class="free-key-label">Your free license key</span>
+        <code class="free-key-code" data-free-key-code></code>
+        <button type="button" class="btn btn-ghost free-key-copy" data-free-key-copy>Copy key</button>
+        <p class="free-key-help">Open the plugin once, paste this key in the activation screen, done. It works on every computer you own.</p>
+      </div>
+
       <div class="plan-cta-stack">
-        <a href="https://buy.stripe.com/00w6oz89h8cW6pO6mt6EU01" class="btn btn-primary btn-buy-large plan-cta" data-plan-cta="full">Buy Creative Dist 2.0</a>
-        <div class="plan-demo-links plan-cta" data-plan-cta="demo" hidden>
-          <a href="assets/downloads/Creative-Dist-Demo-Mac.zip" download class="demo-download-link">
+        <div class="plan-demo-links">
+          <a href="assets/downloads/Creative-Dist-Mac.zip" download class="demo-download-link">
             <span class="demo-download-left">
               <svg class="demo-download-icon" viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
               Download for macOS
             </span>
             <span class="demo-download-fmt" aria-live="polite">VST3 · AU · 11 MB</span>
           </a>
-          <a href="assets/downloads/Creative-Dist-Demo-Windows.zip" download class="demo-download-link">
+          <a href="assets/downloads/Creative-Dist-Windows.zip" download class="demo-download-link">
             <span class="demo-download-left">
               <svg class="demo-download-icon" viewBox="0 0 448 512" aria-hidden="true"><path d="M0 93.7l183.6-25.3v177.4H0V93.7zm0 324.6l183.6 25.3V268.4H0v149.9zm203.8 28L448 480V268.4H203.8v177.9zm0-380.6v180.1H448V32L203.8 65.7z"/></svg>
               Download for Windows 11+
@@ -444,7 +414,7 @@
         <span>Mac users: Creative Dist isn't Apple-notarized, so Logic, Studio One or another DAW may not find it right after install. Quick one-command fix in our <a href="faq.html#mac-plugin-not-found">FAQ</a>.</span>
       </div>
 
-      <span class="pricing-note pricing-note-small pricing-note-checkout">Secure checkout via Stripe · license delivered by email · <a href="refund.html">Refund policy</a></span>
+      <span class="pricing-note pricing-note-small pricing-note-checkout">Free forever · no account needed · <a href="faq.html">FAQ</a></span>
     </div>
 
       <div class="pricing-visual reveal-up">
@@ -771,18 +741,18 @@
     <div class="prose" style="padding-bottom:0">
       <p>Creative Dist 2.0 is a modular distortion plugin for music production, available as VST3 and AU for macOS and Windows. It has four slots you can put in any order, so you decide whether saturation hits before or after noise, frequency shifting or morphing.</p>
       <p>The modules: <b>Saturation</b> with 18 saturation modes, <b>Noise</b> with five noise types, the <b>Bode Shifter</b> for frequency shifting and <b>Flux</b>, which morphs between two algorithms. A 5-band EQ with Linear Phase and Auto Gain finish the chain.</p>
-      <p>You can try it first with the free demo. The full license is a one-time payment of €25 with free updates and works on up to 3 devices. Learn how it works in the <a href="tutorial-creative-dist.html">tutorials</a>, or read the <a href="faq.html">FAQ</a>.</p>
+      <p>It is free: download it, paste the free key once, and use every module with no time limit. Updates are free too. Learn how it works in the <a href="tutorial-creative-dist.html">tutorials</a>, or read the <a href="faq.html">FAQ</a>.</p>
     </div>
   </section>
 
   <section id="get-it" class="section section-tight closing-cta">
     <div class="section-head">
       <h2 class="reveal-up">Four slots. Your order.</h2>
-      <p class="section-lede reveal-up">Saturation, Noise, Bode Shifter and Flux in any order, plus the Equalizer and Auto Gain. One-time payment, license for up to 3 devices.</p>
+      <p class="section-lede reveal-up">Saturation, Noise, Bode Shifter and Flux in any order, plus the Equalizer and Auto Gain. Free to download, on as many computers as you like.</p>
     </div>
     <div class="hero-cta reveal-up">
-      <a href="#pricing" class="btn btn-ghost" data-select-plan="demo">Free demo</a>
-      <a href="https://buy.stripe.com/00w6oz89h8cW6pO6mt6EU01" class="btn btn-primary">Buy Now €25</a>
+      <a href="tutorial-creative-dist.html" class="btn btn-ghost">How it works</a>
+      <a href="#pricing" class="btn btn-primary">Download free</a>
     </div>
   </section>
 
@@ -849,7 +819,8 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=52"></script>
+<script src="js/free-key.js?v=1"></script>
+<script src="js/main.js?v=53"></script>
 <script src="js/header-menu.js?v=23"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

@@ -1,15 +1,23 @@
 // Creative Dist downloads, for signed-in accounts only.
-//   GET /api/download?f=mac|win                      -> 302 to a short-lived Dropbox link (signed in), else to the sign-up page
+//   GET /api/download?f=mac|win                      -> 302 to the installer's Dropbox link (signed in), else to the sign-up page
 //   GET|POST /api/review/download-upload?f=mac|win   -> admin: upload link for a new build / size of the stored one
-// The installers live in Dropbox (/downloads), not in the website files: nobody can fetch them without an account.
+// The installers live in Dropbox, not in the website files: the site only hands the link to signed-in accounts.
 const { sql } = require('./db');
 const { getSession } = require('./auth');
 const { isAdmin } = require('./account');
 const dropbox = require('./dropbox');
 
+// "shared" is the Dropbox shared link of each installer (dl=1 starts the download right away).
+// To publish a new build, replace the file in Dropbox (same name, same link): nothing to change here.
 const FILES = {
-  mac: { path: '/downloads/Creative-Dist-Mac.zip', name: 'Creative-Dist-Mac.zip' },
-  win: { path: '/downloads/Creative-Dist-Windows.zip', name: 'Creative-Dist-Windows.zip' },
+  mac: {
+    path: '/downloads/Creative-Dist-Mac.zip', name: 'Creative-Dist-Mac.zip',
+    shared: 'https://www.dropbox.com/scl/fi/1a9o39xn84p1q0fg9k6a0/Creative-Dist-2.0.1-macOS-v2.zip?rlkey=i58ypf674ryscrx96oykaaxq4&st=efr1xfec&dl=1',
+  },
+  win: {
+    path: '/downloads/Creative-Dist-Windows.zip', name: 'Creative-Dist-Windows.zip',
+    shared: 'https://www.dropbox.com/scl/fi/lvp1uq9hwmlfpzquj0flf/Creative-Dist-Windows.zip?rlkey=nymdyh9ijqz165kfcfczkxai1&st=aand4y6c&dl=1',
+  },
 };
 
 let ready = null;
@@ -33,8 +41,7 @@ async function handleDownload(req, res) {
     return;
   }
   try {
-    if (!(await dropbox.fileSize(file.path))) { res.status(404).json({ error: 'This download is not available right now. Please try again later.' }); return; }
-    const link = await dropbox.readLink(file.path);
+    const link = file.shared;
     try { await ensureTable(); await sql`INSERT INTO download_log (user_id, file) VALUES (${session.uid}, ${which})`; } catch (err) { console.error('download log error:', err); }
     res.writeHead(302, { Location: link });
     res.end();

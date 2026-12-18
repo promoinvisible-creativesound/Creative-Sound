@@ -439,7 +439,7 @@
     } else if (href.includes('buy.stripe.com')) {
       track('Buy click', { page: pageName, where });
     } else if (el.classList.contains('demo-download-link')) {
-      track('Demo download', { os: href.includes('Windows') ? 'Windows' : 'macOS', page: pageName });
+      track('Demo download', { os: /Windows|f=win/.test(href) ? 'Windows' : 'macOS', page: pageName });
     } else if (el.dataset.selectPlan === 'demo' || href.endsWith('#demo')) {
       track('Free demo click', { page: pageName, where });
     } else if (el.classList.contains('pk-play') && el.getAttribute('aria-pressed') !== 'true') {

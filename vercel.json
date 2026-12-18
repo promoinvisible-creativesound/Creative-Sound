@@ -121,6 +121,14 @@
       "destination": "/api/tickets?action=beats-code"
     },
     {
+      "source": "/api/download",
+      "destination": "/api/tickets?action=download"
+    },
+    {
+      "source": "/api/review/download-upload",
+      "destination": "/api/tickets?action=review-download-upload"
+    },
+    {
       "source": "/api/review/announce-free",
       "destination": "/api/tickets?action=review-announce-free"
     },

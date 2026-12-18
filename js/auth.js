@@ -15,12 +15,14 @@
   }
 
   // Where to send someone once they're signed in. Only ever a Stripe
-  // checkout URL (set by the Buy-link gate in main.js when it sends someone
+  // checkout URL or a Creative Dist download (set by the Buy-link gate in main.js when it sends someone
   // here to create an account first) or the Track Store — never an
   // arbitrary redirect target, so a crafted ?next= can't be used to phish.
   function getNextUrl() {
     const next = new URLSearchParams(location.search).get('next');
     if (next && /^https:\/\/buy\.stripe\.com\//.test(next)) return next;
+    // Creative Dist download (needs an account): the file itself, nothing else on this site
+    if (next && /^\/api\/download\?f=(mac|win)$/.test(next)) return next;
     return 'beats.html';
   }
   // New accounts pick producer / artist / listener first; any pending

@@ -288,3 +288,7 @@
 .ho-split-legend{ font-size:14px; color:#c7c7cc; }
 .ho-sell-facts li{ font-size:13.5px; color:#e5e5ea; background:rgba(255,255,255,0.07); }
 .ho-sell-kicker{ font-size:14px; }
+
+/* No orange glow behind the plugin on the home page: the tile keeps its plain dark background */
+.ho-tile-plugin{ background:rgba(16,15,14,0.6); }
+@media (max-width:900px){ .ho-tile-plugin{ background:rgba(16,15,14,0.6); } }

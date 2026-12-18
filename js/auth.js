@@ -308,7 +308,7 @@
     const list = document.getElementById('profile-licenses');
     if (!list) return;
     if (!data.licenses.length) {
-      list.innerHTML = '<p class="profile-empty">Creative Dist is free: copy the key above and download the plugin from the Plugins page.';
+      list.innerHTML = '<p class="profile-empty">Creative Dist is free and needs no license: download it from the Plugins page.';
       return;
     }
     list.innerHTML = data.licenses.map((lic) => `

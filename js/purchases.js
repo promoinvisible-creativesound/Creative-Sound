@@ -17,7 +17,7 @@
   const empty = (text, href, cta) => `<div class="lp-empty"><p>${text}</p><a href="${href}" class="lp-link">${cta} ›</a></div>`;
 
   function plugins(list) {
-    if (!list.length) return empty('Creative Dist 2.0 is free: use the key above.', 'creative-dist-2#pricing', 'Download Creative Dist 2.0');
+    if (!list.length) return empty('Creative Dist 2.0 is free and needs no license.', 'creative-dist-2#pricing', 'Download Creative Dist 2.0');
     return list.map((lic) => `
       <article class="lp-item">
         <img class="lp-art lp-art-plugin" src="assets/img/gui-full.webp" alt="" loading="lazy">

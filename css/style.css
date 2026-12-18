@@ -2809,10 +2809,3 @@ body{ background:var(--bg) radial-gradient(120% 520px at 50% 0, rgba(232,134,44,
   .bt-feat-ambient{ filter:none !important; }
 }
 
-/* Free license key box (js/free-key.js) */
-.free-key{ margin:18px 0; padding:16px; border-radius:20px; border:1px solid rgba(232,134,44,0.4); background:rgba(232,134,44,0.07); display:flex; flex-direction:column; gap:10px; }
-.free-key-label{ font-size:14px; font-weight:600; color:#ffd9a8; }
-.free-key-code{ display:block; padding:12px 14px; border-radius:14px; background:#0d0d0c; color:#f5f3ee; font-family:var(--mono); font-size:12.5px; line-height:1.5; overflow-wrap:anywhere; user-select:all; max-height:6.5em; overflow-y:auto; }
-.free-key-copy{ align-self:flex-start; height:42px; }
-.free-key-help{ margin:0; font-size:14px; line-height:1.5; color:#d8d5ca; }
-.free-key[hidden]{ display:none; }

@@ -22,7 +22,7 @@
     const next = new URLSearchParams(location.search).get('next');
     if (next && /^https:\/\/buy\.stripe\.com\//.test(next)) return next;
     // Creative Dist download (needs an account): the file itself, nothing else on this site
-    if (next && /^\/api\/download\?f=(mac|win)$/.test(next)) return next;
+    if (next && /^\/api\/download\?f=(reverse-)?(mac|win)$/.test(next)) return next;
     return 'beats.html';
   }
   // New accounts pick producer / artist / listener first; any pending

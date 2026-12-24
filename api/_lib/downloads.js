@@ -1,5 +1,5 @@
-// Creative Dist downloads, for signed-in accounts only.
-//   GET /api/download?f=mac|win                      -> 302 to the installer's Dropbox link (signed in), else to the sign-up page
+// Plugin downloads (Creative Dist and Creative Reverse), for signed-in accounts only.
+//   GET /api/download?f=mac|win|reverse-mac|reverse-win -> 302 to the installer's Dropbox link (signed in), else to the sign-up page
 //   GET|POST /api/review/download-upload?f=mac|win   -> admin: upload link for a new build / size of the stored one
 // The installers live in Dropbox, not in the website files: the site only hands the link to signed-in accounts.
 const { sql } = require('./db');
@@ -17,6 +17,14 @@ const FILES = {
   win: {
     path: '/downloads/Creative-Dist-Windows.zip', name: 'Creative-Dist-Windows.zip',
     shared: 'https://www.dropbox.com/scl/fi/lvp1uq9hwmlfpzquj0flf/Creative-Dist-Windows.zip?rlkey=nymdyh9ijqz165kfcfczkxai1&st=aand4y6c&dl=1',
+  },
+  'reverse-mac': {
+    path: '/downloads/Creative-Reverse-Mac.zip', name: 'Creative-Reverse-Mac.zip',
+    shared: 'https://www.dropbox.com/scl/fi/uyo5njvpcp51zgz4jghxu/Creative-Reverse-0.14.21-Installer-Mac.pkg.zip?rlkey=0w2lqkrp7wj1wxlp2wje57hsa&st=b10bt7vs&dl=1',
+  },
+  'reverse-win': {
+    path: '/downloads/Creative-Reverse-Windows.zip', name: 'Creative-Reverse-Windows.zip',
+    shared: 'https://www.dropbox.com/scl/fi/tqner6lep0hgxa0dgft58/Creative-Reverse-0.14.21-Windows-Setup.zip?rlkey=vke9bs0gfnlwlxjb4edj65rvp&st=kkdmb3ad&dl=1',
   },
 };
 

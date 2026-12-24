@@ -22,3 +22,5 @@
 #hero.hero-launch .hero-launch-visual img.pg-shot{ max-width:min(460px, 100%); }
 /* No bottom fade on this hero: the screenshot reaches its bottom edge */
 #hero.hero-launch{ -webkit-mask-image:none; mask-image:none; }
+.pg-download{ max-width:520px; margin:0 auto; padding:0 20px; }
+.pg-download-note{ margin:14px 0 0; color:var(--text-muted); font-size:13.5px; line-height:1.6; text-align:center; }

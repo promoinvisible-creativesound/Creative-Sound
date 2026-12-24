@@ -1,0 +1,26 @@
+/* Follow-to-unlock page */
+.ul-wrap{ min-height:90vh; display:flex; align-items:center; justify-content:center; padding:calc(120px + var(--announce-h)) 20px 60px; }
+.ul-card{ width:100%; max-width:460px; padding:34px 28px 28px; text-align:center; border-radius:28px; border:1px solid var(--border-strong); background:linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.01)), var(--panel); box-shadow:0 40px 80px -40px rgba(0,0,0,0.9); }
+.ul-card svg{ fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.ul-lock{ width:58px; height:58px; margin:0 auto 18px; display:flex; align-items:center; justify-content:center; border-radius:18px; color:var(--amber-text); background:rgba(232,134,44,0.13); border:1px solid rgba(232,134,44,0.35); }
+.ul-lock svg{ width:28px; height:28px; }
+.ul-shackle{ transition:transform .35s cubic-bezier(.23,1,.32,1); }
+.ul-card.is-open .ul-shackle{ transform:translateY(-2.5px); }
+.ul-card h1{ margin:0 0 10px; font-size:24px; line-height:1.3; }
+.ul-sub{ margin:0 0 22px; font-size:14.5px; color:var(--text-secondary); }
+.ul-list{ display:flex; flex-direction:column; gap:10px; margin-bottom:20px; text-align:left; }
+.ul-follow{ display:flex; align-items:center; gap:13px; padding:12px 14px; border-radius:16px; border:1px solid var(--border-strong); background:rgba(255,255,255,0.035); transition:border-color .2s, background-color .2s, transform .12s; }
+.ul-follow:hover{ border-color:rgba(232,134,44,0.55); }
+.ul-follow:active{ transform:scale(0.98); }
+.ul-follow i{ flex:none; width:40px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:12px; color:#fff; background:linear-gradient(45deg,#f09433,#dc2743 55%,#bc1888); }
+.ul-follow i svg{ width:21px; height:21px; }
+.ul-follow span{ flex:1; min-width:0; }
+.ul-follow b{ display:block; font-size:14.5px; color:#fff; overflow-wrap:anywhere; }
+.ul-follow small{ display:block; font-size:12.5px; color:var(--text-muted); }
+.ul-follow em{ flex:none; font-style:normal; font-size:12.5px; font-weight:600; padding:7px 14px; border-radius:999px; background:var(--accent); color:#160d04; }
+.ul-follow.is-done{ border-color:rgba(91,201,120,0.5); }
+.ul-follow.is-done em{ background:rgba(91,201,120,0.16); color:#7fdc98; }
+.ul-go{ width:100%; justify-content:center; }
+.ul-go:disabled{ opacity:0.4; cursor:not-allowed; box-shadow:none; }
+.ul-hint{ margin:14px 0 0; font-size:13px; color:var(--text-muted); }
+@media (max-width:420px){ .ul-card{ padding:30px 16px 24px; } .ul-follow{ gap:10px; padding:11px; } .ul-follow b{ font-size:13.5px; } .ul-follow em{ padding:7px 11px; } }

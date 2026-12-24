@@ -50,3 +50,5 @@
   .feature .feature-visual.pg-visual-list{ order:3; }
 }
 @media (max-width:420px){ .pg-box{ padding:16px; border-radius:20px; } .pg-presets li{ flex-direction:column; align-items:flex-start; gap:5px; padding:9px 10px; } }
+/* The kicker starts on the same edge as the title (no dash before it) */
+@media (min-width:901px){ #hero.hero-launch .kicker::before{ display:none; } }

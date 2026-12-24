@@ -1,4 +1,4 @@
-// Plugin downloads (Creative Dist and Creative Reverse), for signed-in accounts only.
+// Plugin downloads (Creative Dist and Creative Reverse), for signed-in accounts that follow us on Instagram (asked once).
 //   GET /api/download?f=mac|win|reverse-mac|reverse-win -> 302 to the installer's Dropbox link (signed in), else to the sign-up page
 //   GET|POST /api/review/download-upload?f=mac|win   -> admin: upload link for a new build / size of the stored one
 // The installers live in Dropbox, not in the website files: the site only hands the link to signed-in accounts.
@@ -32,6 +32,7 @@ let ready = null;
 function ensureTable() {
   if (!ready) {
     ready = sql`CREATE TABLE IF NOT EXISTS download_log (id BIGSERIAL PRIMARY KEY, user_id INTEGER NOT NULL, file TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now())`
+      .then(() => sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS ig_follow_at TIMESTAMPTZ`)
       .catch((err) => { ready = null; throw err; });
   }
   return ready;
@@ -48,6 +49,18 @@ async function handleDownload(req, res) {
     res.end();
     return;
   }
+  // Second lock: the account must have gone through the "follow us on Instagram" page once.
+  // Instagram has no way to confirm a follow, so the page's confirmation is what we record.
+  try {
+    await ensureTable();
+    if (String(req.query.followed || '') === '1') await sql`UPDATE users SET ig_follow_at = now() WHERE id = ${session.uid} AND ig_follow_at IS NULL`;
+    const [row] = await sql`SELECT ig_follow_at FROM users WHERE id = ${session.uid}`;
+    if (row && !row.ig_follow_at) {
+      res.writeHead(302, { Location: `/unlock.html?f=${which}` });
+      res.end();
+      return;
+    }
+  } catch (err) { console.error('download follow check error:', err); }
   try {
     const link = file.shared;
     try { await ensureTable(); await sql`INSERT INTO download_log (user_id, file) VALUES (${session.uid}, ${which})`; } catch (err) { console.error('download log error:', err); }

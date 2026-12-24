@@ -96,4 +96,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url><loc>https://creativesound.io/plugins</loc></url>
+  <url><loc>https://creativesound.io/plugins/creative-reverse</loc></url>
 </urlset>

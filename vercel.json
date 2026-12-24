@@ -65,6 +65,14 @@
   ],
   "rewrites": [
     {
+      "source": "/plugins",
+      "destination": "/plugins/index.html"
+    },
+    {
+      "source": "/plugins/creative-reverse",
+      "destination": "/plugins/creative-reverse.html"
+    },
+    {
       "source": "/creative-dist-2",
       "destination": "/creative-dist-2.html"
     },

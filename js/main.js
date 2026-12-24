@@ -483,6 +483,7 @@
   // live track catalogue (titles, producers, genres, moods). Built once,
   // opened from the header button or Ctrl/Cmd+K.
   const SEARCH_INDEX = [
+    { name: 'Creative Reverse', desc: 'Reverse-reverb riser plugin, coming soon', url: 'plugins/creative-reverse', group: 'Plugin', icon: 'plug' },
     { name: 'Creative Dist 2.0', desc: 'Modular distortion plugin, overview and pricing', url: 'creative-dist-2', group: 'Plugin', icon: 'plugin' },
     { name: 'Saturation', desc: '18 saturation modes', url: 'creative-dist-2#saturation', group: 'Plugin', icon: 'plugin' },
     { name: 'Noise', desc: 'Procedural noise layered under your signal', url: 'creative-dist-2#noise', group: 'Plugin', icon: 'plugin' },

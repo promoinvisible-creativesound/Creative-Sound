@@ -52,3 +52,8 @@
 @media (max-width:420px){ .pg-box{ padding:16px; border-radius:20px; } .pg-presets li{ flex-direction:column; align-items:flex-start; gap:5px; padding:9px 10px; } }
 /* The kicker stands alone, without the two dashes */
 #hero.hero-launch .kicker::before, #hero.hero-launch .kicker::after{ display:none; }
+/* The warm light sits right behind the plugin: this picture is square, not wide like the Dist one */
+#hero.hero-launch .hero-glow{ display:none; }
+#hero.hero-launch .hero-launch-visual::before{ inset:-10% -14%; background:radial-gradient(closest-side, rgba(232,134,44,0.62), rgba(232,134,44,0.4) 50%, rgba(232,134,44,0.14) 76%, transparent); -webkit-mask-image:none; mask-image:none; }
+#download .pg-download-note{ margin-top:14px; text-align:center; }
+#download .plan-title{ font-size:25px; white-space:nowrap; }

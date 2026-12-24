@@ -122,15 +122,14 @@
     const tail = (await reverb(hit, seconds)).reverse();
     const wet = state.character === 'clean' ? tail : await character(tail, state.character, seconds);
     const n = tail.length;
-    const data = new Float32Array(n + hit.length);
+    const data = new Float32Array(n); // ends right on the peak: no hit and no release after it
     for (let i = 0; i < n; i++) {
-      const fade = Math.min(1, i / (RATE * 0.03)) * Math.pow(i / n, 0.6); // grows toward the hit
+      // grows toward the end; the last 4 ms only avoid a click
+      const fade = Math.min(1, i / (RATE * 0.03), (n - i) / (RATE * 0.004)) * Math.pow(i / n, 0.6);
       data[i] = (tail[i] * (1 - amount) + wet[i] * amount) * fade;
     }
-    normalize(hit, 0.9);
-    data.set(hit, n);
     if (mine !== job) return null;
-    riser = { data, hitAt: n / RATE };
+    riser = { data };
     draw(0);
     return riser;
   }
@@ -140,14 +139,13 @@
     const h = canvas.height = canvas.clientHeight * (window.devicePixelRatio || 1);
     const g = canvas.getContext('2d');
     if (!riser) return;
-    const { data, hitAt } = riser;
+    const { data } = riser;
     const step = Math.max(2, Math.round(w / 220));
     const per = data.length / (w / step);
     for (let x = 0, k = 0; x < w; x += step, k++) {
       let m = 0;
       for (let i = Math.floor(k * per); i < Math.min(data.length, (k + 1) * per); i += 4) m = Math.max(m, Math.abs(data[i]));
-      const isHit = (k * per) / RATE >= hitAt;
-      g.fillStyle = x / w < progress ? '#ffd9a8' : isHit ? '#f5f3ee' : '#e8862c';
+      g.fillStyle = x / w < progress ? '#ffd9a8' : '#e8862c';
       const bar = Math.max(2, m * h * 0.95);
       g.fillRect(x, (h - bar) / 2, step - 1, bar);
     }

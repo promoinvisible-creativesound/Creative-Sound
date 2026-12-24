@@ -76,3 +76,24 @@
 .rv-viewer .pg-shot{ max-width:100%; }
 .rv-note{ margin:14px 0 0; font-size:14.5px; color:var(--text-secondary); }
 @media (max-width:420px){ .rv-row{ flex-direction:column; gap:6px; } .rv-row > span{ padding-top:0; } }
+/* Phones: characters and presets become compact name chips, so the two sections stay short */
+@media (max-width:640px){
+  #characters, #presets{ padding-top:28px; padding-bottom:28px; row-gap:14px; gap:14px; }
+  #characters .feature-text > p:not(.feature-role):not(.feature-tagline), #presets .feature-text > p:not(.feature-role):not(.feature-tagline),
+  #characters .feature-specs, #presets .feature-specs, #characters .pg-grid dd, #presets .pg-presets em, .pg-wide{ display:none; }
+  #characters .pg-box, #presets .pg-box{ padding:14px; border-radius:18px; }
+  #characters .pg-box-title, #presets .pg-box-title{ margin-bottom:10px; font-size:12.5px; }
+  #characters .pg-group, #presets .pg-group{ margin-top:10px; }
+  #characters .pg-group:first-of-type, #presets .pg-group:first-of-type{ margin-top:0; }
+  #characters .pg-group h4, #presets .pg-group h4{ margin-bottom:5px; font-size:9.5px; }
+  #characters .pg-grid, #presets .pg-presets{ display:flex; flex-wrap:wrap; gap:5px; }
+  #characters .pg-grid > div{ padding:4px 9px; border-radius:999px; }
+  #presets .pg-presets li{ display:block; padding:4px 9px; border-radius:999px; }
+  #characters .pg-grid dt, #presets .pg-presets b{ font-size:11.5px; font-weight:500; }
+}
+.pg-more{ display:none; }
+@media (max-width:640px){
+  .pg-more{ display:block; width:100%; }
+  .pg-visual-list.pg-closed .pg-box{ display:none; }
+  .pg-more + .pg-box{ margin-top:10px; }
+}

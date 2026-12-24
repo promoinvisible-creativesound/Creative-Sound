@@ -14,6 +14,23 @@
     }));
   }
 
+  /* ---- phones: the long lists stay closed until asked for (the button is hidden on wider screens) ---- */
+  [['characters', 'Show the 16 characters'], ['presets', 'Show the 24 presets']].forEach(([id, label]) => {
+    const visual = document.querySelector('#' + id + ' .feature-visual');
+    if (!visual) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'rv-chip pg-more';
+    const set = (open) => {
+      visual.classList.toggle('pg-closed', !open);
+      b.setAttribute('aria-expanded', String(open));
+      b.textContent = open ? 'Hide the list' : label;
+    };
+    b.addEventListener('click', () => set(visual.classList.contains('pg-closed')));
+    visual.prepend(b);
+    set(false);
+  });
+
   /* ---- demo ---- */
   const box = document.getElementById('rv-demo');
   const Ctx = window.AudioContext || window.webkitAudioContext;

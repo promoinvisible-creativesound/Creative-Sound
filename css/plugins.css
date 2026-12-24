@@ -16,10 +16,8 @@
 .pg-hub-grid p{ margin:0; color:var(--text-secondary); font-size:14.5px; }
 @media (max-width:820px){ .pg-two, .pg-hub-grid{ grid-template-columns:1fr; } }
 /* The portrait screenshot must show whole in the hero (no negative margins that clip it) */
-#hero.hero-launch .hero-launch-visual{ margin:0; padding-bottom:24px; }
 #hero.hero-launch .hero-launch-visual img.pg-shot{ max-width:min(460px, 100%); }
 /* No bottom fade on this hero: the screenshot reaches its bottom edge */
-#hero.hero-launch{ -webkit-mask-image:none; mask-image:none; }
 .pg-download{ max-width:520px; margin:0 auto; padding:0 20px; }
 .pg-download-note{ margin:14px 0 0; color:var(--text-muted); font-size:13.5px; line-height:1.6; text-align:center; }
 

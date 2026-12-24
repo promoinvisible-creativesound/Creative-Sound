@@ -57,3 +57,22 @@
 #hero.hero-launch .hero-launch-visual::before{ inset:-10% -14%; background:radial-gradient(closest-side, rgba(232,134,44,0.62), rgba(232,134,44,0.4) 50%, rgba(232,134,44,0.14) 76%, transparent); -webkit-mask-image:none; mask-image:none; }
 #download .pg-download-note{ margin-top:14px; text-align:center; }
 #download .plan-title{ font-size:25px; white-space:nowrap; }
+/* Try-it demo and screenshot switcher */
+.rv-demo{ max-width:680px; }
+.rv-demo canvas{ display:block; width:100%; height:150px; border-radius:14px; background:#050505; border:1px solid var(--border); margin-bottom:16px; }
+.rv-row{ display:flex; align-items:flex-start; gap:12px; margin-bottom:12px; }
+.rv-row > span{ flex:none; width:82px; padding-top:9px; font-size:12px; color:var(--text-muted); }
+.rv-row > div{ display:flex; flex-wrap:wrap; gap:6px; min-width:0; }
+.rv-chip{ min-height:36px; padding:7px 14px; border-radius:999px; border:1px solid var(--border-strong); background:rgba(255,255,255,0.035); color:var(--text-secondary); font:600 13px/1.2 inherit; font-family:inherit; cursor:pointer; transition:background-color .15s, color .15s, transform .1s; }
+.rv-chip:active{ transform:scale(0.97); }
+.rv-chip[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:#160d04; }
+.rv-sliders{ display:grid; grid-template-columns:auto 1fr; gap:10px 14px; align-items:center; margin:6px 0 18px; }
+.rv-sliders label{ font-size:12px; color:var(--text-muted); white-space:nowrap; }
+.rv-sliders b{ display:inline-block; min-width:44px; margin-left:6px; color:var(--amber-text); }
+.rv-sliders input{ width:100%; accent-color:var(--accent); }
+.rv-play{ width:100%; justify-content:center; }
+.rv-viewer{ max-width:560px; margin:0 auto; text-align:center; }
+.rv-tabs{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-bottom:16px; }
+.rv-viewer .pg-shot{ max-width:100%; }
+.rv-note{ margin:14px 0 0; font-size:14.5px; color:var(--text-secondary); }
+@media (max-width:420px){ .rv-row{ flex-direction:column; gap:6px; } .rv-row > span{ padding-top:0; } }

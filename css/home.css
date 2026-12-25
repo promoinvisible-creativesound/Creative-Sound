@@ -292,3 +292,7 @@
 /* No orange glow behind the plugin on the home page: the tile keeps its plain dark background */
 .ho-tile-plugin{ background:rgba(16,15,14,0.6); }
 @media (max-width:900px){ .ho-tile-plugin{ background:rgba(16,15,14,0.6); } }
+/* The Creative Reverse render is square with empty space around it: show only the middle band */
+.ho-tile-plugin .ho-plugin-img.ho-plugin-img-square{ width:min(100%, 1100px, calc((100svh - 400px) * 1.45)); min-width:min(100%, 340px); aspect-ratio:16/11; height:auto; object-fit:cover; object-position:50% 50%; margin-bottom:0; }
+/* no pull-up under the text for this image: it has no empty space at the top once cropped */
+.ho-tile-plugin .ho-tile-media{ margin-top:clamp(14px, 2.5vh, 28px); }

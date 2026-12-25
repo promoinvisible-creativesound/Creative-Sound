@@ -20,11 +20,11 @@ const FILES = {
   },
   'reverse-mac': {
     path: '/downloads/Creative-Reverse-Mac.zip', name: 'Creative-Reverse-Mac.zip',
-    shared: 'https://www.dropbox.com/scl/fi/uyo5njvpcp51zgz4jghxu/Creative-Reverse-0.14.21-Installer-Mac.pkg.zip?rlkey=0w2lqkrp7wj1wxlp2wje57hsa&st=b10bt7vs&dl=1',
+    shared: 'https://www.dropbox.com/scl/fi/duggjc4mlnojgh41y5nxa/Creative-Reverse-0.14.22-Installer-Mac.pkg.zip?rlkey=2zp922f2vi18tgufuaxf96l5t&st=n5jply5f&dl=1',
   },
   'reverse-win': {
     path: '/downloads/Creative-Reverse-Windows.zip', name: 'Creative-Reverse-Windows.zip',
-    shared: 'https://www.dropbox.com/scl/fi/tqner6lep0hgxa0dgft58/Creative-Reverse-0.14.21-Windows-Setup.zip?rlkey=vke9bs0gfnlwlxjb4edj65rvp&st=kkdmb3ad&dl=1',
+    shared: 'https://www.dropbox.com/scl/fi/yvwr7e5pvkswhoruj86w3/Creative-Reverse-0.14.22-Windows-Setup.zip?rlkey=9m18cxdtxs97fxu0fv0npmj60&st=uijr242s&dl=1',
   },
 };
 
